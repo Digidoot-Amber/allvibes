@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
-import { ContactShadows, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import * as THREE from "three";
 import {
@@ -12,6 +12,7 @@ import {
   MIN_DISTANCE,
 } from "@/world/constants";
 import { elements } from "@/world/elements";
+import Sky from "@/world/sky";
 import Hud, { type DragMode } from "./Hud";
 
 /**
@@ -39,7 +40,7 @@ function FitToViewport() {
 
     camera.fov = THREE.MathUtils.clamp(
       THREE.MathUtils.radToDeg(vertical * 2),
-      45,
+      50,
       80,
     );
     camera.updateProjectionMatrix();
@@ -87,23 +88,30 @@ export default function Scene() {
   }, []);
 
   return (
-    <div className="relative h-dvh w-full bg-white">
+    <div className="relative h-dvh w-full bg-[#091d3d]">
       <Canvas
         shadows
         dpr={[1, 2]}
         camera={{ position: HOME_CAMERA.toArray(), fov: 45 }}
       >
-        <color attach="background" args={["#ffffff"]} />
+        <color attach="background" args={["#091d3d"]} />
         <FitToViewport />
 
-        <hemisphereLight args={["#ffffff", "#c8d8b4", 1.0]} />
-        <ambientLight intensity={0.34} />
+        {/* The gradient sky, and the light it throws on the world. */}
+        <Sky />
 
-        {/* Warm key light — the one that casts the shadows */}
+        <hemisphereLight args={["#2a4f80", "#1f3a2a", 0.5]} />
+        <ambientLight intensity={0.12} />
+
+        {/*
+          Warm key light, from the same side as the sunset in the sky.
+          This is the one that casts the shadows — an environment can light a
+          surface but it cannot cast a shadow, so the two work together.
+        */}
         <directionalLight
-          position={[5, 8, 4]}
-          intensity={1.55}
-          color="#fff4e2"
+          position={[-7.5, 5.5, 5.5]}
+          intensity={1.9}
+          color="#ffd3a1"
           castShadow
           shadow-mapSize={[2048, 2048]}
           shadow-bias={-0.0006}
@@ -113,27 +121,16 @@ export default function Scene() {
           shadow-camera-bottom={-7}
         />
 
-        {/* Cool fill from the other side, so the shadows aren't flat grey */}
+        {/* Cool fill from the dark side, so shadows read blue, not black */}
         <directionalLight
-          position={[-6, 3.5, -5]}
-          intensity={0.42}
-          color="#cfe6ff"
+          position={[6.5, 3.2, -5]}
+          intensity={0.33}
+          color="#7fa6dd"
         />
 
         {elements.map(({ id, Component }) => (
           <Component key={id} />
         ))}
-
-        {/* Grounds the island so it doesn't float on the white page. */}
-        <ContactShadows
-          position={[0, -0.18, 0]}
-          opacity={0.32}
-          scale={13}
-          blur={2.6}
-          far={4}
-          frames={1}
-        />
-
         <OrbitControls
           ref={controlsRef}
           makeDefault

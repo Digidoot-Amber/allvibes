@@ -18,6 +18,7 @@ import {
   spiralGeometry,
 } from "../geometry";
 import { makeRng, pick, range } from "../rng";
+import { grassTexture, rockTexture, soilTexture } from "../textures";
 
 /**
  * The pond, tree, garden and waterfall.
@@ -105,6 +106,7 @@ const FALLEN_LEAF = fallenLeafGeometry(1, 5);
 
 /** The island: one revolved profile, pond depression included. */
 function Island() {
+  // The top: pond floor, up the bank, across the flat land, over the rim.
   const points = useMemo(
     () =>
       profile([
@@ -115,13 +117,36 @@ function Island() {
         [3.5, LAND_LEVEL],
         [3.86, 0.5],
         [ISLAND_RADIUS, 0.26],
-        [3.95, 0.0],
-        [3.6, -0.22],
-        [2.2, -0.36],
-        [0.001, -0.42],
       ]),
     [],
   );
+
+  // The underside: a rock face that drops almost straight down before curving
+  // in to a point. This is what makes it read as an island torn loose rather
+  // than a dinner plate.
+  const cliff = useMemo(
+    () =>
+      profile([
+        [ISLAND_RADIUS, 0.26],
+        [4.0, 0.0],
+        [3.98, -0.55],
+        [3.95, -1.1],
+        [3.88, -1.65],
+        [3.72, -2.15],
+        [3.45, -2.6],
+        [3.0, -3.0],
+        [2.4, -3.35],
+        [1.65, -3.6],
+        [0.8, -3.75],
+        [0.001, -3.8],
+      ]),
+    [],
+  );
+
+  // Surface patterns, drawn in code — see src/world/textures.ts.
+  const rock = useMemo(() => rockTexture({ repeatX: 5, repeatY: 1 }), []);
+  const soil = useMemo(() => soilTexture(), []);
+  const grass = useMemo(() => grassTexture(), []);
 
   // A thin skin of moss that lies on the flat ring and rolls over the edge.
   const mossSkin = useMemo(
@@ -141,16 +166,29 @@ function Island() {
       <mesh receiveShadow>
         <latheGeometry args={[points, 64]} />
         <meshStandardMaterial
-          color={PALETTE.earth}
+          color="#ffffff"
+          map={soil}
           side={THREE.DoubleSide}
           roughness={0.95}
+        />
+      </mesh>
+
+      {/* The rock face underneath */}
+      <mesh receiveShadow castShadow>
+        <latheGeometry args={[cliff, 64]} />
+        <meshStandardMaterial
+          color="#ffffff"
+          map={rock}
+          side={THREE.DoubleSide}
+          roughness={0.96}
         />
       </mesh>
 
       <mesh receiveShadow>
         <latheGeometry args={[mossSkin, 64]} />
         <meshStandardMaterial
-          color={PALETTE.moss}
+          color="#ffffff"
+          map={grass}
           side={THREE.DoubleSide}
           roughness={0.9}
         />
