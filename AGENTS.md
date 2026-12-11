@@ -34,33 +34,95 @@ will conflict with someone else's.
 > - **Scale** — how big is a "normal" element next to the tree?
 > - **Anything banned** — e.g. no text floating in the air, no pure black.
 
-Until this is filled in, match the existing pond element: soft, slightly
-stylised low-poly shapes, flat shading, saturated but not neon colours, and a
-plain white background.
+Until this is filled in, match what is already here: soft, slightly stylised
+low-poly shapes, saturated but not neon colours, and a **twilight sky** — deep
+navy overhead with stars, a warm gold horizon on one side, cool blue on the
+other. It is dusk here, not noon. Things should look lit by that sky.
+
+---
+
+## What this place is
+
+A creative park, built a piece at a time by whoever turns up — closer to
+Burning Man than to a tidy garden. Everyone gets their own patch of floating
+land and makes something on it.
+
+**Entry Island** is the one in the middle, with the pond and the tree. It is
+the front door, and it is also the fixed point every other plot is measured
+from.
 
 ---
 
 ## How the world is put together
 
-The pond sets the reference for everything else:
+Entry Island sets the reference for everything else:
 
 | Thing | Value |
 |---|---|
-| Centre of the pond | `0, 0` — the datum for the whole world |
-| Bottom of the pond | `y = 0` — the ground plane |
+| Centre of Entry Island | `0, 0` — the datum for the whole park |
+| Bottom of the pond | `y = 0` |
 | Water surface | `y = 0.4` |
-| Surrounding land (stand things on this) | `y = 0.64` |
-| Outer edge of the island | radius `4` |
+| Ground level — stand things on this | `y = 0.64` |
+| Outer edge of Entry Island | radius `4` |
+| Bottom of its rock underside | `y = -3.8` |
 
 These live in `src/world/constants.ts`. Import them — don't retype the numbers.
 
-**The land is only flat out to radius 3.5.** Past that it rolls over towards
-the rim, so anything placed further out at `y = 0.64` floats in mid-air. The
-pond element has a `groundY(distance)` helper that gives the real height —
-copy the same idea if you plant anything near the edge.
+**Don't edit Entry Island.** Not the pond, not the tree, not its land. It is
+the spatial reference that makes everything else make sense, and it is the
+first thing anyone sees. If you want ground of your own, claim a plot — see
+below.
 
-**Don't move or edit the pond element.** It is the spatial reference that makes
-everything else make sense.
+---
+
+## Claiming a plot
+
+Every new piece of land is a **plot**: an angle around the park and a distance
+out from the centre. Claiming one first is what stops two people building in
+the same spot.
+
+**1. Pick an angle and distance nobody has taken** from the table below, and
+add your row to it in the same change.
+
+**2. Start your element with a `<LandPlatform>`** and build inside it:
+
+```tsx
+import LandPlatform from "../land";
+
+export default function MyThing() {
+  return (
+    <LandPlatform angle={200} distance={11} radius={2.4}>
+      {/* y = 0 is the grass. The middle of YOUR plot is 0, 0. */}
+      <mesh position={[0, 0.5, 0]}>...</mesh>
+    </LandPlatform>
+  );
+}
+```
+
+Everything inside is positioned from the middle of your own plot, with `y = 0`
+sitting on the grass. You never have to work out where the pond is or how high
+the ground is.
+
+| What you can set | What it does |
+|---|---|
+| `angle` | degrees around the park, 0–360 |
+| `distance` | how far out from the centre — keep clear of radius 4 |
+| `radius` | how big your plot is. `1.5` small, `4` matches Entry Island |
+| `lift` | raises or lowers the whole plot, for building up or down |
+| `depth` | how deep the rock underneath goes. `1` matches Entry Island |
+| `seed` | changes the rock and grass pattern |
+
+Your plot is built from Entry Island's own shape, scaled — that is what keeps
+the park looking like one place instead of a pile of unrelated lumps.
+
+### Plots claimed so far
+
+Leave at least **2 units of clear space** between the edge of your plot and
+anyone else's, unless you have agreed something with them.
+
+| Angle | Distance | Radius | Plot | Who |
+|---|---|---|---|---|
+| — | centre | 4 | Entry Island | Amber |
 
 ---
 
@@ -72,7 +134,9 @@ everything else make sense.
 2. Default-export a React component that returns a `<group>`.
 3. Register it in `src/world/elements/index.ts` — one line added to the list.
 4. **Don't edit anyone else's element file**, and don't edit shared files
-   (`constants.ts`, `Scene.tsx`, `Hud.tsx`) unless Amber asks you to.
+   (`constants.ts`, `land.tsx`, `textures.ts`, `geometry.ts`, `sky.tsx`,
+   `Scene.tsx`, `Hud.tsx`) unless Amber asks you to. Adding your row to the
+   plot table in this file is the one exception — everyone does that.
 
 ### Build it in code
 
@@ -93,16 +157,41 @@ rather than starting from a cube:
 Build a shape **once** and share it between meshes. Making a new one every
 frame is the usual reason a scene turns slow.
 
+### Give your surfaces a pattern
+
+A flat colour is the same at every pixel, which is what makes 3D look like
+moulded plastic. `src/world/textures.ts` draws patterns in code — nothing is
+downloaded:
+
+| Helper | What it gives you |
+|---|---|
+| `rockTexture()` | stratified stone, for cliffs and boulders |
+| `soilTexture()` | mottled earth with small stones in it |
+| `grassTexture()` | clumpy, uneven green seen from above |
+| `cloudTexture()` | soft cloud, transparent where there is no cloud |
+
+```tsx
+const rock = useMemo(() => rockTexture(), []);
+<meshStandardMaterial map={rock} color="#ffffff" />
+```
+
+Each takes `base`, `light` and `dark` colours, so you can recolour one rather
+than writing a new pattern.
+
+⚠️ Build textures **inside `useMemo`**, never at the top of a file. They draw
+on a real canvas, which does not exist while the page is being prepared on the
+server, and the page will fail to load.
+
 ### Keep it light — people open this on phones
 
 - Aim for **under ~40 meshes** per element. If you want more than that of the
   *same* thing — a hundred pebbles, a field of grass — use `<Instances>` and
   `<Instance>` from drei instead. The whole lot then costs about as much as one
   mesh, and you can still give each instance its own colour, size and angle.
-  The pond element does this for its grass, leaf litter and pebbles.
-- Scattering something? Spread it with `ringDist`-style maths (see the pond
-  element), not a plain random distance — otherwise the middle looks crowded
-  and the outside looks bald.
+  Entry Island does this for its grass, leaf litter and pebbles.
+- Scattering something? Spread it with `ringDist`-style maths (see Entry
+  Island's `pond-garden.tsx`), not a plain random distance — otherwise the
+  middle looks crowded and the outside looks bald.
 - Use `makeRng` from `src/world/rng.ts` instead of `Math.random()` when you
   scatter things, so the layout is the same on every load.
 - Wrap anything expensive in `useMemo`.
