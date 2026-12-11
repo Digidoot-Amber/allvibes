@@ -19,28 +19,6 @@ will conflict with someone else's.
 
 ---
 
-## STYLE GUIDE
-
-> **⚠️ Amber — this section is yours to fill in. Everything added to the world
-> has to follow it, so the more specific you are, the more the world will hang
-> together instead of looking like six different people built it.**
->
-> Fill in:
->
-> - **Palette** — the exact colours allowed. Hex codes, not "greenish".
-> - **Mood** — calm? playful? dreamlike? eerie?
-> - **Lighting** — soft and even, or hard shadows and contrast?
-> - **Level of detail** — chunky and low-poly, or fine and intricate?
-> - **Scale** — how big is a "normal" element next to the tree?
-> - **Anything banned** — e.g. no text floating in the air, no pure black.
-
-Until this is filled in, match what is already here: soft, slightly stylised
-low-poly shapes, saturated but not neon colours, and a **twilight sky** — deep
-navy overhead with stars, a warm gold horizon on one side, cool blue on the
-other. It is dusk here, not noon. Things should look lit by that sky.
-
----
-
 ## What this place is
 
 A creative park, built a piece at a time by whoever turns up — closer to
@@ -50,6 +28,105 @@ land and makes something on it.
 **Entry Island** is the one in the middle, with the pond and the tree. It is
 the front door, and it is also the fixed point every other plot is measured
 from.
+
+---
+
+## STYLE GUIDE
+
+**Follow this.** It is the difference between a park and six people's
+unrelated projects parked next to each other.
+
+### Mood
+
+**Dusk in a slightly enchanted place.** Calm, warm, a bit dreamlike. Not
+spooky, not cartoonish, not photo-real.
+
+It is **evening here, always**. The sun has just gone down on one side and the
+stars are already out on the other. Everything should look like it belongs in
+that half-light.
+
+### Palette
+
+**Take your colours from here.** If you need something that genuinely isn't
+covered, pick a neighbour and shift it — don't introduce a new family.
+
+**Greens** — foliage, moss, stems
+
+`#1f4a1a` `#2c6420` `#2f6122` `#2f6b24` `#3e7d2e` `#3f8a2c` `#4f9134` `#56993a` `#56a13c` `#6fbf4a` `#79bb4c` `#88cf5c`
+
+**Earth, stone and wood**
+
+`#2c2018` bark · `#4b3729` bark lit · `#4e4a44` rock dark · `#6b5f4c` earth deep · `#8d7f66` earth · `#8f8b83` rock · `#c2bbae` rock lit · `#c3b08c` sand
+Grey stones: `#74746d` `#86867e` `#9a9a92` `#b2b0a6`
+
+**Water**
+
+`#21c6d4` water · `#a6f0f2` shallows · `#eafcfc` foam · `#39e9de` the glow in the tree
+
+**Flowers and accents** — use these *sparingly*, as dots of colour against the green
+
+`#e23b2e` `#f4622d` `#f28c28` `#f6c445` `#f7d94a` warm
+`#e8609b` `#f2a6c4` pinks · `#8a5bd6` `#7b3fa8` `#5d2c82` purples · `#49b6e8` `#5bd0e0` cool blues
+
+**The sky** — don't repaint it, but match against it
+
+`#05101f` overhead · `#113a6b` · `#2f7cb8` · `#43688a` horizon · `#ffac55` the sunset gold · `#cfe0ff` starlight
+
+### Light
+
+**Don't add your own lights.** The sky lights the whole park, and one more
+lamp on one plot makes that plot look pasted in.
+
+If something of yours genuinely glows — a lantern, a fire, a glowing mushroom —
+use an **emissive material** rather than a light. It costs nothing and it
+won't spill onto anyone else's work.
+
+The warm light comes from one side and the cool from the other. You don't need
+to do anything about that except not fight it.
+
+### Level of detail
+
+**Low-poly and faceted, but generous.** Visible flat faces are good — smooth,
+perfectly round things look wrong here. What makes something sit well is
+*quantity*: many small leaves rather than one big smooth blob.
+
+Give surfaces a pattern (see the texture helpers below). A single flat colour
+across a large surface is what makes 3D look like moulded plastic.
+
+### Scale
+
+One unit is roughly **knee height**. For a sense of it:
+
+| Thing | Size |
+|---|---|
+| Entry Island | radius `4` |
+| The tree, ground to top | about `3` tall |
+| A hero plant | `0.8`–`1.4` tall |
+| A mushroom | about `0.7` tall |
+| A flower | about `0.85` tall |
+| A pebble | `0.05`–`0.15` |
+
+A new plot of `2.4` radius with something `1`–`2` tall on it reads well from
+the entry view. Something `8` tall will loom over Entry Island and change the
+whole park — ask Amber first.
+
+### Never, visually
+
+- **No pure black `#000000` or pure white `#ffffff`** as a surface colour.
+  Nothing in nature is either, and both punch holes in a dusk scene.
+  (`color="#ffffff"` next to a `map` is fine and normal — that just means
+  "show the texture as it was drawn", it is not a white surface.)
+- **No text floating in the world.** No logos, no signatures, no labels.
+- **No neon or fully saturated primaries.** Everything here is slightly muted.
+- **No daylight.** Don't add a sun, a blue sky, or a bright white lamp.
+- **No photographs or scanned images** as textures. Patterns are drawn in code.
+- **Nothing that flashes, strobes or moves fast.** People open this on phones,
+  sometimes in bed.
+
+> **Amber — this is yours to change.** It was written from what is already in
+> the park, so it describes the current look rather than ruling on anything you
+> haven't decided. The strict bits are the palette and "don't add lights";
+> those are the two that actually keep the place coherent.
 
 ---
 
@@ -204,7 +281,7 @@ appear, **reload the page properly** before assuming it's broken.
 
 ---
 
-## Never
+## Hard rules
 
 - **No secrets, API keys, passwords or tokens.** Not in code, not in a comment,
   not "temporarily".
