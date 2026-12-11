@@ -47,8 +47,18 @@ that half-light.
 
 ### Palette
 
-**Take your colours from here.** If you need something that genuinely isn't
-covered, pick a neighbour and shift it — don't introduce a new family.
+**This is a starting point, not a fence.** Bring your own colours if your
+piece needs them. These are just what is already in the park, and reaching for
+one is the quickest way to look like you belong.
+
+What actually holds the place together is the **mood**, not a fixed list. So
+the test for a new colour is: *would it look right at dusk?* Hold it against
+the gold horizon and the blue shadow. Colours here are a little muted and a
+little warm or a little cool — nothing is at full blast. A deep ember red, a
+dusty teal, a bruised plum: all fine, none of them below.
+
+Neon, fully saturated primaries and anything that looks lit by a different sun
+are the things that won't sit right — see **Never, visually** below.
 
 **Greens** — foliage, moss, stems
 
@@ -125,8 +135,11 @@ whole park — ask Amber first.
 
 > **Amber — this is yours to change.** It was written from what is already in
 > the park, so it describes the current look rather than ruling on anything you
-> haven't decided. The strict bits are the palette and "don't add lights";
-> those are the two that actually keep the place coherent.
+> haven't decided.
+>
+> The one genuinely strict rule is **"don't add your own lights"** — that is
+> the one that stops a plot looking pasted in. The palette is deliberately
+> open: bring new colours, just keep them at dusk.
 
 ---
 
