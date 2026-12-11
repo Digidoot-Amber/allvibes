@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
+import LilyOfTheValley from "./lily-of-the-valley";
 import PondGarden from "./pond-garden";
+import SpottedMushroom from "./spotted-mushroom";
 
 /**
  * The register of everything in the world.
@@ -28,5 +30,17 @@ export const elements: WorldElement[] = [
     name: "Pond & Garden",
     by: "Amber",
     Component: PondGarden,
+  },
+  {
+    id: "lily-of-the-valley",
+    name: "Pink Lily of the Valley",
+    by: "Amber",
+    Component: LilyOfTheValley,
+  },
+  {
+    id: "spotted-mushroom",
+    name: "Spotted Mushroom",
+    by: "Amber",
+    Component: SpottedMushroom,
   },
 ];
