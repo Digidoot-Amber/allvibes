@@ -5,8 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
-    // Records that this app was last updated by Next's own security upgrade.
-    agentUpgrade: "security",
+    // Next writes its own upgrade instructions into AGENTS.md unless this is
+    // off. AGENTS.md is the rulebook people and their AI assistants follow
+    // here, so it is not somewhere a build tool gets to add instructions.
+    agentUpgrade: false,
   },
   // The dev badge defaults to bottom-left, where it sits on top of the
   // world's "?" button. Move it out of the way while developing.
