@@ -23,8 +23,8 @@ export const LAND_LEVEL = 0.64;
 export const ISLAND_RADIUS = 4;
 
 /** Where the camera sits when the world first loads, and where Home returns to. */
-export const HOME_CAMERA = new THREE.Vector3(6.2, 4.4, 7.4);
-export const HOME_TARGET = new THREE.Vector3(0, 0.5, 0);
+export const HOME_CAMERA = new THREE.Vector3(7.9, 4.5, 9.4);
+export const HOME_TARGET = new THREE.Vector3(0, 0, 0);
 
 /** How close and how far the camera may get. */
 export const MIN_DISTANCE = 2.5;
